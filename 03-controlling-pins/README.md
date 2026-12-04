@@ -1,6 +1,6 @@
 <h1> Controlling Pins </h1>
 
-In the <a href="../02-forth-basics/README.md">last post</a>, I talked about getting started with Forths. In this post, I will begin to talk more specifically about FlashForth and how it can enable us to do some really neat stuff with our Arduino Mega 2560.
+In the <a href="../02-forth-basics/">last post</a>, I talked about getting started with Forths. In this post, I will begin to talk more specifically about FlashForth and how it can enable us to do some really neat stuff with our Arduino Mega 2560.
 
 <h2> Memory Mapped Input and Output </h2>
 
@@ -10,7 +10,7 @@ In order to control pins from FlashForth, we have to understand how we can contr
 
 Memory on the Arduino is **byte accessible**, meaning that memory reads and memory writes operate on, at a minimum, **eight bits**. However, pins are controlled with single **bits** in memory. That means that, on both reads and writes, we have to take extra care to extract or write to only a specific bit within a byte.
 
-If you look at the basic pinout diagram for the Arduino Mega 2560 (or any Arduino) (https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf), you will see that they are grouped by **ports** such as `PB7` or `PK3`. This is how the specific pin on the board is referenced is by this `PXN` notations where `P` means **port**, `X` is the letter of the port, and then `N` is the specific pin in that port. For every port, there are generally 8 pins, numbered 0-7.
+If you look at the basic pinout diagram for the Arduino Mega 2560 (or any Arduino) ([https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf](https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf)), you will see that they are grouped by **ports** such as `PB7` or `PK3`. This is how the specific pin on the board is referenced is by this `PXN` notations where `P` means **port**, `X` is the letter of the port, and then `N` is the specific pin in that port. For every port, there are generally 8 pins, numbered 0-7.
 
 ![Pinout Diagram 1](./img/atmega-pinout-1.png)![Pinout Diagram 2](./img/atmega-pinout-2.png)
 
@@ -22,7 +22,7 @@ At this point, we have a general idea of pins, ports, and registers. Next, we wi
 
 <h2> Datasheet </h2>
 
-In order to figure out the memory addresses of the registers that control the Arduino's pins, we need to consult this data sheet: https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf. This data sheet is important and awesome and tells us so much of what we need to know in order to use the Arduino Mega 2560. I have downloaded a copy for my own use and reference, and I plan to come back to it a lot. Combine it with the FlashForth quick reference from the last lesson and the pinout diagram and we have pretty much all the datasheets/references we need!
+In order to figure out the memory addresses of the registers that control the Arduino's pins, we need to consult this data sheet: [https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf](https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf). This data sheet is important and awesome and tells us so much of what we need to know in order to use the Arduino Mega 2560. I have downloaded a copy for my own use and reference, and I plan to come back to it a lot. Combine it with the FlashForth quick reference from the last lesson and the pinout diagram and we have pretty much all the datasheets/references we need!
 
 The section to look in to find the registers addresses is section "31: Register Summary" starting on page 399. If we scroll down, we can actually see what the address is for `PB7`'s registers:
 
@@ -239,7 +239,7 @@ If you run that multiple times, you should see the LED turn on and off!
 
 <h3> Going Further </h3>
 
-In the official FlashForth online documentation, they actually have a tutorial for writing a program that flashes the LED (https://pajacobs-ghub.github.io/flashforth/ff5-tutorial-guide.html#_flash_a_light_emitting_diode_with_the_atmega:~:text=wide%2E-,5%2E3%2E%20Flash%20a%20light%2Demitting%20diode%20with%20the%20ATmega)
+In the official FlashForth online documentation, they actually have a tutorial for writing a program that flashes the LED ([https://pajacobs-ghub.github.io/flashforth/ff5-tutorial-guide.html#_flash_a_light_emitting_diode_with_the_atmega:~:text=wide%2E-,5%2E3%2E%20Flash%20a%20light%2Demitting%20diode%20with%20the%20ATmega](https://pajacobs-ghub.github.io/flashforth/ff5-tutorial-guide.html#_flash_a_light_emitting_diode_with_the_atmega:~:text=wide%2E-,5%2E3%2E%20Flash%20a%20light%2Demitting%20diode%20with%20the%20ATmega))
 
 ```
 -flash-led-avr
@@ -272,4 +272,4 @@ A key point here is the use of the `marker` word. Basically, what `marker` does 
 
 So, in this post, we learned all about how to use the Arduino with FlashForth to control something with a physical effect in the real world! What I loved about this process is just how hands on everything is. You get to actually interact with the Arduino directly over serial, and you can read or write memory whenever you want. It also can be made to be intuitive through the use of word and constant definitions. That is the powerful thing about a Forth: you are building your own language for how you interact with the microcontroller from the ground up. This means that not only do you understand it completely, but you also have an intuitive, human way to talk to the machine. The fact that you could define a word like `toggle_led` based off of a few other, simple yet powerful words really is just so impressive to me!
 
-In the <a href="../04-lcd-screen-initialization/README.md">next post</a>, I will be covering how I used FlashForth on the Arduino to talk to a LCD 1602 module.
+In the <a href="../04-lcd-screen-initialization/">next post</a>, I will be covering how I used FlashForth on the Arduino to talk to a LCD 1602 module.
