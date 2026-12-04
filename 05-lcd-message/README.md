@@ -105,7 +105,7 @@ It is that easy!
 
 <h2> LCD Terminal </h2>
 
-I think something that would be really cool is to be able to see the serial communication on the LCD screen itself. And, actually, that isn't such a crazy idea! I wrote a program to do just that in `./scripts/lcd_term.txt`. It can be enabled by using:
+I think something that would be really cool is to be able to see the serial communication on the LCD screen itself. And, actually, that isn't such a crazy idea! I wrote a program to do just that in <a href="./scripts/lcd_term.txt">`./scripts/lcd_term.txt`</a>. It can be enabled by using:
 
 ```
 lcd_term_on
