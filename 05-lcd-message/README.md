@@ -102,3 +102,24 @@ So now we can send individual characters, send whole strings, and delete single 
 ```
 
 It is that easy!
+
+<h2> LCD Terminal </h2>
+
+I think something that would be really cool is to be able to see the serial communication on the LCD screen itself. And, actually, that isn't such a crazy idea! I wrote a program to do just that in `./scripts/lcd_term.txt`. It can be enabled by using:
+
+```
+lcd_term_on
+```
+
+Now, if you type in the "Response from Microcontroller" section of `ff-shell.tcl`, you will see the characters pop up on the LCD screen! And backspaces even work. This all relies on basically using a 32-byte buffer (a byte for every character on the screen) and hooking the `'emit` function. So, we first allocate the buffer using:
+
+```
+ram
+create lcd_scr_buf #32 allot
+```
+
+We have to initialize it with all spaces (0x20) so that it is empty. Then, the general idea, for hooking `'emit` is to simply overwrite its word definition with our own `lcd_tx_term`. So, when we enable the LCD terminal, we save off the original `'emit` and replace it with our own. Then, in our own definition, we make sure to call the original `'emit` after we get the data from it. Neat!
+
+<h2> Conclusion </h2>
+
+In this post, we finally gained useful control of the 1602 LCD screen module. We went as far as being able to mirror the FlashForth terminal by the end of the post. In the next post, I want to explore I2C communication with a mini keyboard.

@@ -1,0 +1,64 @@
+-lcd-term
+marker -lcd-term
+
+ram
+create lcd_scr_buf #32 allot
+variable orig_emit
+flash
+
+: lcd_redraw ( -- )
+  $80 lcd_send_cmd
+  lcd_scr_buf #16 lcd_write_msg
+  $c0 lcd_send_cmd
+  lcd_scr_buf #16 + #16 lcd_write_msg
+;
+
+: lcd_term_init ( -- )
+  lcd_scr_buf
+  #32 for
+    $20 over c!
+    1+
+  next
+  drop
+  $06 lcd_send_cmd
+  $01 lcd_send_cmd 2 ms
+;
+
+: lcd_term_bs ( -- )
+  lcd_scr_buf #30 +
+  #31 for
+    dup c@ over 1+ c!
+    1-
+  next
+  drop
+  $20 lcd_scr_buf c!
+  lcd_redraw
+;
+
+: lcd_term_push ( c -- )
+  dup #8 = over #127 = or if
+    drop lcd_term_bs exit
+  then
+  dup #13 = if
+    drop $20
+  then
+  dup #32 < if drop exit then
+  lcd_scr_buf 1+ lcd_scr_buf #31 cmove
+  lcd_scr_buf #31 + c!
+  lcd_redraw
+;
+
+: lcd_tx_term ( c -- )
+  dup lcd_term_push
+  orig_emit @ execute
+;
+
+: lcd_term_on ( -- )
+  lcd_term_init
+  'emit @ orig_emit !
+  ['] lcd_tx_term 'emit !
+;
+
+: lcd_term_off ( -- )
+  orig_emit @ 'emit !
+;

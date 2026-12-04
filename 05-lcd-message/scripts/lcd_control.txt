@@ -201,3 +201,13 @@ $10b constant portl
     next
     drop
 ;
+
+: lcd_backspace ( -- )
+    $10 lcd_send_cmd
+    $20 lcd_send_data
+    $10 lcd_send_cmd
+;
+
+: lcd_clear ( -- )
+    $1 lcd_send_cmd
+;
