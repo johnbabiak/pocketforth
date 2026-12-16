@@ -122,4 +122,4 @@ We have to initialize it with all spaces (0x20) so that it is empty. Then, the g
 
 <h2> Conclusion </h2>
 
-In this post, we finally gained useful control of the 1602 LCD screen module. We went as far as being able to mirror the FlashForth terminal by the end of the post. In the next post, I want to explore I2C communication with a mini keyboard.
+In this post, we finally gained useful control of the 1602 LCD screen module. We went as far as being able to mirror the FlashForth terminal by the end of the post. In the <a href="../06-i2c-kb/">next post</a>, I want to explore I2C communication with a mini keyboard.
