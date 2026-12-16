@@ -14,7 +14,7 @@ It just has this 4-wire connector thing. I honestly haven't seen one of those be
 
 <h2> Learning I2C </h2>
 
-In order to learn about I2C, I went to YouTube and found this awesome video: https://www.youtube.com/watch?v=CAvawEcxoPU
+In order to learn about I2C, I went to YouTube and found this awesome <a href="https://www.youtube.com/watch?v=CAvawEcxoPU">video</a>.
 
 Okay, starting from the top, I2C is a protocol meant for multiple devices to be able to talk over a common bus that uses just two wires. Those wires are SDA, the data wire, and SCL, the clock wire. Both wires start high, and when a device wants to use the bus, they pull SDA and then SCL low. This means that device now owns the bus.
 
