@@ -1,4 +1,6 @@
-<h1> I2C Protocol </h2>
+<h1> I2C Protocol </h1>
+
+In the <a href="../05-lcd-message/">last post</a>, we finished up some cool work with the 1602 LCD module. In this post, we move on to talking to another little device.
 
 <h2> Card KB </h2>
 
