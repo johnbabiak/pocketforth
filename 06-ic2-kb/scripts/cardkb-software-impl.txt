@@ -1,0 +1,58 @@
+-cardkb-driver
+marker -cardkb-driver
+
+$29 constant pind
+$2a constant ddrd
+$2b constant portd
+
+: scl #1 #0 lshift ;
+: sda #1 #1 lshift ;
+
+: sda_init ( -- )
+    sda ddrd mset
+    sda portd mclr
+;
+
+: scl_init ( -- )
+    scl ddrd mset
+    scl portd mclr
+;
+
+: i2c_grab_bus ( -- )
+    sda_init
+    scl_init
+;
+
+: scl_cycle ( -- )
+    scl portd mset
+    50 ms
+    scl portd mclr
+;
+
+: sda_release ( -- )
+    sda ddrd mclr
+    scl_cycle
+;
+
+: sda_grab ( -- )
+    sda ddrd mset
+    scl_cycle
+;
+
+: i2c_read_req ( -- )
+    sda_release
+    sda_grab
+    sda_release
+    sda_release
+    sda_release
+    sda_release
+    sda_release
+    sda_release
+;
+
+: i2c_read ( -- )
+    scl portd mset
+    50 ms
+    bin pind c@ sda and .
+    scl portd mclr
+;
