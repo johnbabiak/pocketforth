@@ -5,6 +5,8 @@ $29 constant pind
 $2a constant ddrd
 $2b constant portd
 
+variable dbyte
+
 : scl #1 #0 lshift ;
 : sda #1 #1 lshift ;
 
@@ -23,36 +25,90 @@ $2b constant portd
     scl_init
 ;
 
+: scl_grab ( -- )
+    scl ddrd mset
+;
+
+: scl_release ( -- )
+    scl ddrd mclr
+;
+
 : scl_cycle ( -- )
-    scl portd mset
-    50 ms
-    scl portd mclr
+    scl_release
+    10 ms
+    scl_grab
 ;
 
 : sda_release ( -- )
     sda ddrd mclr
-    scl_cycle
 ;
 
 : sda_grab ( -- )
     sda ddrd mset
-    scl_cycle
 ;
 
 : i2c_read_req ( -- )
     sda_release
+    scl_cycle
     sda_grab
+    scl_cycle
     sda_release
+    scl_cycle
     sda_release
+    scl_cycle
     sda_release
+    scl_cycle
     sda_release
+    scl_cycle
     sda_release
+    scl_cycle
     sda_release
+    scl_cycle
 ;
 
-: i2c_read ( -- )
-    scl portd mset
-    50 ms
-    bin pind c@ sda and .
-    scl portd mclr
+: i2c_read_ack ( -- u )
+    scl_release
+    10 ms
+    pind c@ sda and
+    scl_grab
+    0=
+;
+
+: i2c_read_byte ( -- u )
+    \ Read 8 data bits
+    0 dbyte !
+    #8 for
+        scl_release
+        10 ms
+        dbyte @ #1 lshift
+        pind c@ sda and
+        if
+            #1 or
+        then
+        dbyte !
+        scl_grab
+    next
+    dbyte @
+;
+
+: i2c_stop ( -- )
+    sda_grab
+    scl_release
+    10 ms
+    sda_release
+    10 ms
+;
+
+: i2c_test ( -- u flag )
+    i2c_grab_bus
+    i2c_read_req
+    i2c_read_ack
+    if
+        i2c_read_byte
+        -1
+    else
+        0
+        0
+    then
+    i2c_stop
 ;

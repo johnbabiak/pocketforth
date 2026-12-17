@@ -1,0 +1,50 @@
+main
+case
+words
+twi_init
+cardkb_start
+twi_init
+twi_error @ .
+.s
+3 5 + .
+empty
+words
+3 5 + .
+.s
+depth .
+twi_init
+cardkb_start
+recv_byte @ .
+twi_error @ .
+cardkb_start
+recv_byte @ .
+cardkb_start hex recv_byte @ .
+cardkb_key
+cardkb_key?
+twi_init
+cardkb_key?
+cardkb_key
+wmpty
+empty
+twi_init
+cardkb_key
+twi_init
+cardkb_key
+.
+cardkb_key .
+cardkb_hook
+words
+lcd_term_on
+empty
+lcd_init
+lcd_term_on
+lcd_init
+lcd_term_on
+cardkb_hook
+lcd_init
+lcd_term_on
+cardkb_hook
+lcd_init
+lcd_term_on
+lcd_init
+cardkb_hook

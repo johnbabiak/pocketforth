@@ -1,0 +1,102 @@
+-cardkb-twi
+marker -cardkb-twi
+
+$b8 constant twbr
+$b9 constant twsr
+$ba constant twar
+$bb constant twdr
+$bc constant twcr
+$3f constant sreg
+#40 constant twint_vec
+
+variable twi_error
+variable recv_byte
+variable old_key
+variable old_key?
+
+: twi_isr ( -- )
+    twsr c@ $f8 and
+    dup $08 = over $10 = or if
+        %10111111 twdr c!
+        %10000101 twcr c!
+    then
+    dup $40 = if
+        %10000101 twcr c!
+    then
+    dup $50 = over $58 = or if
+        twdr c@ recv_byte c!
+        %10010101 twcr c!
+    then
+    dup $48 = over $38 = or if
+        %10010101 twcr c!
+    then
+    drop
+;i
+
+: set_twint_isr ( -- )
+    ['] twi_isr twint_vec int!
+;
+
+: set_twbr ( -- )
+    $48 twbr c!
+;
+
+: twi_init ( -- )
+    #0 recv_byte !
+    set_twint_isr
+    set_twbr
+    ei
+;
+
+: cardkb_key? ( -- flag )
+    recv_byte c@ 0= if
+        twcr c@ %00110000 and 0= if
+            %10100101 twcr c!
+        then
+    then
+    recv_byte c@ 0= 0=
+;
+
+: cardkb_key ( -- c )
+    begin
+        pause
+        cardkb_key?
+    until
+    recv_byte c@
+    #0 recv_byte c!
+;
+
+: save_serial ( -- )
+    'key  @ old_key  !
+    'key? @ old_key? !
+;
+
+: mux_key? ( -- flag )
+    old_key? @ execute
+    cardkb_key?
+    or
+;
+
+: mux_key ( -- c )
+    begin
+        pause
+        old_key? @ execute if
+            old_key @ execute exit
+        then
+        cardkb_key? if
+            cardkb_key exit
+        then
+    again
+;
+
+: cardkb_hook ( -- )
+    twi_init
+    save_serial
+    ['] mux_key? 'key? !
+    ['] mux_key  'key  !
+;
+
+: cardkb_unhook ( -- )
+    old_key? @ 'key? !
+    old_key  @ 'key  !
+;
