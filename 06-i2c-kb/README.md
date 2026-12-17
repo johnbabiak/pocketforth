@@ -318,7 +318,7 @@ Based on my interpretation, then, here is what we will need to do in order to ca
 3. Set bit 7 at address 0x3F (Global Interrupt Enable). This can be done with the `ei` word.
 4. Write `%10100101` to TWCR (as given in section 24.7.2), make sure to set TWIE.
 
-I am writing this new script in <a href="./scripts/cardkb-twi.txt">`./scripts/cardkb-twi.txt</a>
+I am writing this new script in <a href="./scripts/cardkb-twi.txt">`./scripts/cardkb-twi.txt`</a>
 
 So, I actually learned that you need to use the FlashForth `int!` word to write the interrupt based on interrupt number, not hardware address. So, based on the table, that is `#40`.
 
