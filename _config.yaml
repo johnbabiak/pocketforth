@@ -1,0 +1,15 @@
+title: PocketForth
+description: A blog to capture what I learn when messing around with FlashForth on an Arduino 2560 Mega
+plugins:
+  - jekyll-optional-front-matter
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+exclude:
+  - vendor
+  - .bundle
+  - Gemfile
+  - Gemfile.lock
+
