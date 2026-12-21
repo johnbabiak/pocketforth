@@ -189,7 +189,7 @@ I also decided to write a function to read the ACK bit, returning 0 for false an
 ;
 ```
 
-The last thing I forgot was to send the STOP signal. From our learning, we know STOP is when we transition SDA within a SCL clock cycle. So, we can grab SDA to make sure it is low, then release SCL to open the clock cycle, then release SDA within that opening, which will STOP the I2C frame. Here that is in code:
+The last thing I forgot was to send the STOP signal. From our learning, we know STOP is when we transition SDA within an SCL clock cycle. So, we can grab SDA to make sure it is low, then release SCL to open the clock cycle, then release SDA within that opening, which will STOP the I2C frame. Here that is in code:
 
 ```
 : i2c_stop ( -- )
@@ -562,4 +562,4 @@ Wow! It doesn't seem like anything impressive, but this result is spectacular to
 
 In this long post, we figured out the I2C protocol and utilized it to talk to a mini keyboard. We then put it together with our LCD screen to get the full pocket Forth experience.
 
-In the next post, I will either rearrange the current board and add a dimmer to make it look nicer, or I will mess with a bunch of other little devices I have got my hands on.
+In the <a href="../07-hello-pico/">next post</a>, I will either rearrange the current board and add a dimmer to make it look nicer, or I will mess with a bunch of other little devices I have got my hands on.
