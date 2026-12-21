@@ -11,3 +11,4 @@ A blog to capture what I learn when messing around with FlashForth on an Arduino
 5. [LCD Screen Initialization](04-lcd-screen-initialization/)
 6. [Displaying a Message](05-lcd-message/)
 7. [I2C Protocol](06-i2c-kb/)
+8. [Hello Pi Pico](07-hello-pico/)
