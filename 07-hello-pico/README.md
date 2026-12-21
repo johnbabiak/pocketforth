@@ -56,6 +56,26 @@ The *most* useful documentation I have found actually is included in the `zeptof
 
 This feels like stuff that was a lot harder in `flashforth`!
 
+<h2> Quick LED Control </h2>
+
+So, according to the docs, we should be able to get an external LED to light up using the GPIO pins of the board. There is an onboard LED, but it is controlled by the wireless chip, so we will not use it right now. I went ahead and set up a quick circuit that connects an LED with pin 15 of the Pico like so:
+
+![Simple Circuit Setup](./img/simple-circuit-setup.jpg)
+
+According to the docs, words in `zeptoforth` are in namespaces. So, we can either enter a namespace using `import <module>` or we can use `module::word`. I will import the `pin` namespace and then set pin 15 as an output and to high like so:
+
+```
+import pin
+15 output-pin
+high 15 pin!
+```
+
+Now, if we look at our circuit:
+
+![LED Light Up](./img/led-on.jpeg)
+
+Nice! The LED turns on!
+
 <h2> Conclusion </h2>
 
 In this post, I quickly got acquainted with `zeptoforth` on my Pi Pico 2 W. This thing is sort of *daunting* in how it just has so many more features than `flashforth`. I have some ideas for projects with it like controlling a TFT screen and trying to use the onboard wireless chip. These upcoming blogs will likely follow a similar route to what I did with the Arduino where I will see if I can find technical documentation and learn how to output voltage on pins. This is going to be a lot, but it will be super fun!
