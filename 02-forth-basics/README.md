@@ -4,7 +4,7 @@ In the <a href="../01-flashing-forth/">last post</a>, we successfully flashed Fl
 
 <h2> Words </h2>
 
-One of the key parts of a Forth is the word list. The word list defines every single possible operation that the Forth supports. In FlashForth, we can view the word list simple by typing "words <enter>":
+One of the key parts of a Forth is the word list. The word list defines every single possible operation that the Forth supports. In FlashForth, we can view the word list simple by typing "words \<enter\>":
 
 ![FlashForth Words List](./img/ff-words.png)
 
